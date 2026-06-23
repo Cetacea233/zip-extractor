@@ -119,10 +119,15 @@ def run_seven_zip(seven_zip: str, args: list) -> str:
         # 尝试多种编码解码
         for encoding in ['utf-8', 'gbk', 'cp936', 'latin1']:
             try:
-                return result.stdout.decode(encoding)
+                output = result.stdout.decode(encoding)
+                # 清理行尾的 \r\n
+                output = output.replace('\r\n', '\n').replace('\r', '\n')
+                return output
             except:
                 continue
-        return result.stdout.decode('latin1')  # 最后的备选
+        output = result.stdout.decode('latin1')
+        output = output.replace('\r\n', '\n').replace('\r', '\n')
+        return output
     except Exception as e:
         return ""
 
